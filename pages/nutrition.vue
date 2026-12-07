@@ -7,7 +7,7 @@
     <!-- 💊 SUPPLEMENTS (DYNAMIC) -->
     <section class="section reveal" v-if="supplements.length > 0 || fitness.loading.value">
       <h2>💊 {{ $t('nutrition.supplements') }}</h2>
-      <template v-if="fitness.loading.value">
+      <template v-if="fitness.loading.value && !supplements.length">
         <Skeleton v-for="i in 3" :key="'sup'+i" height="56px" borderRadius="16px" style="margin-bottom: 10px" />
       </template>
       <template v-else>
@@ -39,13 +39,11 @@ const { t } = useLocalized();
 
 const supplements = computed(() => fitness.supplements.value);
 
-// SEO Optimization
-useSeoMeta({
-  title: 'Supplements - Sector-O',
-  ogTitle: 'Supplements - Sector-O',
-  description: 'Sports supplements guide from Sector-O.',
-  ogDescription: 'Sports supplements guide from Sector-O.',
-});
+const { t: translate } = useI18n();
+useSeo(() => ({
+  title: `${translate('seo.nutrition_title')} | Sector-O`,
+  description: translate('seo.nutrition_desc'),
+}));
 
 // Reveal Animation
 onMounted(() => {
@@ -60,6 +58,8 @@ onMounted(() => {
 
   reveals.forEach(el => observer.observe(el));
 });
+
+await fitness.ssrLoad('supplements');
 </script>
 
 <style scoped>

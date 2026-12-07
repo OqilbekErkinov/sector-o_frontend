@@ -359,5 +359,23 @@
     "workout_invalid_sets": "{count} ta padxodda takrorlar soni kiritilmagan.",
     "program_day_done_hint": "✓ belgili kunlar shu hafta allaqachon bajarilgan — keyingi hafta yana ochiladi.",
     "workout_draft_restored": "Saqlanmagan qoralama tiklandi"
+  },
+  "seo": {
+    "home_title": "Sector-O — mashqlar, dasturlar va kaloriya kalkulyatori",
+    "home_desc": "Sport zali uchun mashqlar texnikasi, tayyor mashg‘ulot dasturlari, kaloriya kalkulyatori va mashg‘ulot kundaligi — o‘zbek tilida.",
+    "exercises": "Mashqlar",
+    "exercises_title": "Mushak guruhlari bo‘yicha mashqlar",
+    "exercises_desc": "Ko‘krak, orqa, oyoq, yelka, qo‘l va press uchun mashqlar: bajarish texnikasi va ko‘p uchraydigan xatolar.",
+    "muscle_title": "{name} uchun mashqlar",
+    "muscle_desc": "{name} uchun {count} ta mashq: to‘g‘ri bajarish tartibi va ko‘p uchraydigan xatolar.",
+    "exercise_title": "{name} — to‘g‘ri bajarish texnikasi",
+    "exercise_desc": "{name} mashqini to‘g‘ri bajarish tartibi va ko‘p uchraydigan xatolar.",
+    "programs_title": "Tayyor mashg‘ulot dasturlari",
+    "programs_desc": "Sport zali uchun kunlarga bo‘lingan tayyor mashg‘ulot dasturlari.",
+    "nutrition_title": "Sport qo‘shimchalari: foydasi va dozasi",
+    "nutrition_desc": "Protein, kreatin va boshqa sport qo‘shimchalari haqida: nima beradi, qancha va qachon ichiladi.",
+    "supplement_title": "{name}: foydasi va dozasi",
+    "calculator_title": "Kaloriya va tana vazni indeksi kalkulyatori",
+    "calculator_desc": "Kunlik kaloriya ehtiyojingiz va tana vazni indeksingizni (BMI) hisoblang."
   }
 }

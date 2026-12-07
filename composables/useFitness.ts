@@ -20,6 +20,19 @@ export const useFitness = () => {
   };
   const latestMotivation = () => motivation.value[0] || null;
 
+  // Server render only: fill one list so the HTML that search engines receive
+  // already has its content. The browser still loads everything itself.
+  const config = useRuntimeConfig();
+  const ssrLoad = async (name: 'categories' | 'programs' | 'supplements') => {
+    if (!import.meta.server) return;
+    const list = { categories, programs, supplements }[name];
+    try {
+      list.value = await $fetch<any[]>(`${config.public.apiBase}/api/${name}/`);
+    } catch (err) {
+      console.error(`SSR load of ${name} failed:`, err);
+    }
+  };
+
   // Actions
   const loadAllData = async () => {
     if (loading.value) return;
@@ -27,7 +40,6 @@ export const useFitness = () => {
     loading.value = true;
     error.value = null;
 
-    const config = useRuntimeConfig();
     const apiBase = config.public.apiBase;
 
     try {
@@ -71,6 +83,7 @@ export const useFitness = () => {
     loading,
     error,
     loadAllData,
+    ssrLoad,
     getCategoryBySlug,
     getExercisesByCategory,
     getExerciseById,

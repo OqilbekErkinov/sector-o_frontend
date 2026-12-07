@@ -128,12 +128,12 @@
         <span class="see-all" @click="navigateTo('/exercises-category')">{{ $t('home.see_all') }}</span>
       </div>
       <div class="exercise-grid">
-        <template v-if="fitness.loading.value">
+        <template v-if="fitness.loading.value && !popularExercises.length">
           <Skeleton v-for="i in 4" :key="i" height="150px" borderRadius="20px" />
         </template>
         <template v-else>
-          <NuxtLink v-for="ex in popularExercises" :key="ex.id" :to="`/exercises-detail?id=${ex.id}`" class="exercise-item">
-            <NuxtImg :src="getMediaUrl(ex.img)" class="ex-image" />
+          <NuxtLink v-for="ex in popularExercises" :key="ex.id" :to="exercisePath(ex)" class="exercise-item">
+            <NuxtImg :src="getMediaUrl(ex.img)" :alt="t(ex, 'name')" class="ex-image" />
             <div class="ex-name">{{ t(ex, 'name') }}</div>
           </NuxtLink>
         </template>
@@ -172,15 +172,11 @@ const { getMediaUrl } = useApi();
 const { isLoggedIn, user, fetchUser } = useAuth();
 const { hapticLight } = useHaptic();
 
-// SEO Optimization
-useSeoMeta({
-  title: 'Sector-O - Your Personal Trainer',
-  ogTitle: 'Sector-O - Transform Your Body',
-  description: 'Personalized workouts and recovery plans tailored just for you.',
-  ogDescription: 'Sector-O fuels your journey, turning sweat into strength.',
-  ogImage: '/images/home-back.jpg',
-  twitterCard: 'summary_large_image',
-});
+const { t: translate } = useI18n();
+useSeo(() => ({
+  title: translate('seo.home_title'),
+  description: translate('seo.home_desc'),
+}));
 
 // Dynamic Data from Composable
 const popularExercises = computed(() => fitness.popularExercises());

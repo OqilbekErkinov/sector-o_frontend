@@ -42,7 +42,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/image', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:7000'
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:7000',
+      // canonical links, sitemap and social previews point here
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://sector-o.uz',
     }
   },
   i18n: {

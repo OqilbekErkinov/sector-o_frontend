@@ -359,5 +359,23 @@
     "workout_invalid_sets": "{count} sets have no rep count.",
     "program_day_done_hint": "Days marked ✓ are already done this week — they reopen next week.",
     "workout_draft_restored": "Unsaved draft restored"
+  },
+  "seo": {
+    "home_title": "Sector-O — exercises, workout programs and calorie calculator",
+    "home_desc": "Gym exercise technique, ready-made workout programs, a calorie calculator and a training diary.",
+    "exercises": "Exercises",
+    "exercises_title": "Exercises by muscle group",
+    "exercises_desc": "Chest, back, leg, shoulder, arm and ab exercises: technique and common mistakes.",
+    "muscle_title": "{name} exercises",
+    "muscle_desc": "{count} {name} exercises with step-by-step technique and common mistakes.",
+    "exercise_title": "{name}: how to do it correctly",
+    "exercise_desc": "How to perform {name} correctly and which mistakes to avoid.",
+    "programs_title": "Ready-made workout programs",
+    "programs_desc": "Ready-made gym workout programs split by training day.",
+    "nutrition_title": "Sports supplements: benefits and dosage",
+    "nutrition_desc": "Protein, creatine and other sports supplements: what they do, how much and when to take them.",
+    "supplement_title": "{name}: benefits and dosage",
+    "calculator_title": "Calorie and BMI calculator",
+    "calculator_desc": "Work out your daily calorie needs and body mass index (BMI)."
   }
 }

@@ -25,10 +25,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 const { locale, setLocale } = useI18n();
 
-const visible = ref(false);
+const route = useRoute();
+const notChosen = ref(false);
+// Only on the home page: someone arriving at an exercise from a search result
+// wants that exercise, not a full-screen question first.
+const visible = computed(() => notChosen.value && route.path === '/' && !route.query.lang);
 const locales = [
   { code: 'uz', name: "O'zbekcha" },
   { code: 'ru', name: "Русский" },
@@ -47,7 +51,7 @@ const currentLangIdx = ref(0);
 onMounted(() => {
   const langSelected = localStorage.getItem('lang_selected');
   if (!langSelected) {
-    visible.value = true;
+    notChosen.value = true;
     // Rotate titles for fun
     let i = 0;
     setInterval(() => {
@@ -60,7 +64,7 @@ onMounted(() => {
 const selectLanguage = (code) => {
   setLocale(code);
   localStorage.setItem('lang_selected', 'true');
-  visible.value = false; // stay on the page the visitor opened
+  notChosen.value = false; // stay on the page the visitor opened
 };
 </script>
 

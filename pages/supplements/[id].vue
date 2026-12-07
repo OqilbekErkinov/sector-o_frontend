@@ -20,7 +20,7 @@
       <!-- Hero Image & Title -->
       <div class="hero-section text-center mb-4">
         <div class="img-wrapper">
-          <NuxtImg v-if="supplement.img" :src="getMediaUrl(supplement.img)" class="supplement-img" alt="Supplement Image" />
+          <NuxtImg v-if="supplement.img" :src="getMediaUrl(supplement.img)" class="supplement-img" :alt="t(supplement, 'name')" />
           <div v-else class="img-placeholder">💊</div>
         </div>
         <h1 class="supplement-title mt-3">{{ t(supplement, 'name') }}</h1>
@@ -29,22 +29,22 @@
       <!-- Details Content -->
       <div class="details-card mb-3">
         <h3>⚡ {{ $t('nutrition.main_functions', 'Asosiy vazifalari') }}</h3>
-        <p class="detail-text">{{ t(supplement, 'benefits') }}</p>
+        <p class="detail-text">{{ text('benefits') }}</p>
       </div>
 
       <div class="details-card mb-3" v-if="t(supplement, 'origin')">
         <h3>🌱 {{ $t('nutrition.origin', 'Kelib chiqishi') }}</h3>
-        <p class="detail-text">{{ t(supplement, 'origin') }}</p>
+        <p class="detail-text">{{ text('origin') }}</p>
       </div>
 
       <div class="details-card mb-3" v-if="t(supplement, 'dosage')">
         <h3>⚖️ {{ $t('nutrition.dosage', 'Doza') }}</h3>
-        <p class="detail-text">{{ t(supplement, 'dosage') }}</p>
+        <p class="detail-text">{{ text('dosage') }}</p>
       </div>
 
       <div class="details-card mb-3" v-if="t(supplement, 'timing')">
         <h3>⏳ {{ $t('nutrition.timing', 'Qabul qilish vaqti') }}</h3>
-        <p class="detail-text">{{ t(supplement, 'timing') }}</p>
+        <p class="detail-text">{{ text('timing') }}</p>
       </div>
 
       <div class="details-card mb-3" v-if="t(supplement, 'sources')">
@@ -81,12 +81,32 @@ const { t } = useLocalized();
 const supplementId = route.params.id;
 
 // Fetch details
-const { data: supplement, pending } = await useAsyncData(`supplement-${supplementId}`, () => {
+const { data: supplement, pending, error } = await useAsyncData(`supplement-${supplementId}`, () => {
   return $fetch(`${config.public.apiBase}/api/supplements/${supplementId}/`);
 });
 
+// 503, not 404, when the API is down: search engines then come back later
+if (error.value) {
+  throw createError({ statusCode: error.value.statusCode === 404 ? 404 : 503, fatal: true });
+}
+
+const { t: translate } = useI18n();
+useSeo(() => ({
+  title: `${translate('seo.supplement_title', { name: t(supplement.value, 'name') })} | Sector-O`,
+  description: snippet(t(supplement.value, 'benefits')),
+  image: supplement.value?.img ? getMediaUrl(supplement.value.img) : null,
+  breadcrumbs: [
+    { name: translate('nutrition.title'), path: '/nutrition' },
+    { name: t(supplement.value, 'name'), path: `/supplements/${supplementId}` },
+  ],
+}));
+
+// Texts typed in the admin have Windows line endings, which the browser rewrites
+// while parsing and Vue then reports as a server/client mismatch.
+const text = (field) => t(supplement.value, field).replace(/\r\n?/g, '\n');
+
 // Renders "sources" text safely without v-html — see utils/textFormat.ts.
-const sourceLines = computed(() => parseSourceLines(t(supplement.value, 'sources')));
+const sourceLines = computed(() => parseSourceLines(text('sources')));
 </script>
 
 <style scoped>
@@ -181,6 +201,7 @@ const sourceLines = computed(() => parseSourceLines(t(supplement.value, 'sources
 }
 
 .detail-text {
+  white-space: pre-line;
   font-size: 15px;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.6;

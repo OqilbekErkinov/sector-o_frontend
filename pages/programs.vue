@@ -106,13 +106,11 @@ const catalogPrograms = computed(() => fitness.programs.value)
 // be run through the exact same days → exercises → session flow.
 const myProgramsRaw = ref([])
 
-// SEO Optimization
-useSeoMeta({
-  title: 'Training Programs - Sector-O',
-  ogTitle: 'Training Programs - Sector-O',
-  description: 'Choose a professional training program tailored to your fitness level at Sector-O.',
-  ogDescription: 'Choose a professional training program tailored to your fitness level at Sector-O.',
-});
+const { t: translate } = useI18n()
+useSeo(() => ({
+  title: `${translate('seo.programs_title')} | Sector-O`,
+  description: translate('seo.programs_desc'),
+}))
 
 /* NAVIGATION STATE */
 const view = ref('list') // 'list', 'days', 'exercises'
@@ -257,6 +255,8 @@ onMounted(async () => {
     await nextTick()
     activateReveals()
 })
+
+await fitness.ssrLoad('programs')
 </script>
 
 <style scoped>

@@ -5,12 +5,12 @@
 
     <!-- Global Loading Overlay -->
     <Transition name="fade">
-      <LoadingText v-if="fitness.loading.value && !fitness.error.value && !['/login', '/register'].includes(route.path)" />
+      <LoadingText v-if="fitness.loading.value && !fitness.error.value && needsCatalog" />
     </Transition>
 
     <!-- Global Error Overlay -->
     <Transition name="fade">
-      <div v-if="fitness.error.value && !['/login', '/register'].includes(route.path)" class="error-overlay">
+      <div v-if="fitness.error.value && needsCatalog" class="error-overlay">
         <div class="error-content">
           <div class="error-icon">⚠️</div>
           <h2>Xatolik yuz berdi</h2>
@@ -39,11 +39,24 @@
 
 <script setup>
 import { useFitness } from '~/composables/useFitness';
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 
 const fitness = useFitness();
 const route = useRoute();
 const { isOnline } = useOnline();
+
+// Only these screens are useless without the whole catalog. Public pages come
+// with their content already rendered, so nothing may cover it.
+const needsCatalog = computed(() => ['/training', '/tracking', '/programs'].includes(route.path)
+  && !fitness.programs.value.length);
+
+// Account screens have nothing for a search engine.
+const PERSONAL = /^\/(login|register|forgot-password|reset-password|tracking|training|profile|chat|rankings)(\/|$)/;
+const { locale } = useI18n();
+useHead(() => ({
+  htmlAttrs: { lang: locale.value },
+  meta: PERSONAL.test(route.path) ? [{ name: 'robots', content: 'noindex' }] : [],
+}));
 
 onMounted(() => {
   fitness.loadAllData();

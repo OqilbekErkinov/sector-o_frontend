@@ -1,5 +1,5 @@
 <template>
-  <div class="detail-wrapper" v-if="exercise">
+  <div class="detail-wrapper">
     <!-- HEADER -->
     <div class="detail-header">
       <div @click="goBack" class="back-btn">←</div>
@@ -27,7 +27,7 @@
 
     <!-- VIDEO (video bo'lmasa — rasm) -->
     <div class="video-box" v-if="exercise.video">
-      <iframe :src="getYouTubeEmbedUrl(exercise.video)" frameborder="0" allowfullscreen>
+      <iframe :src="getYouTubeEmbedUrl(exercise.video)" :title="t(exercise, 'name')" frameborder="0" allowfullscreen>
       </iframe>
     </div>
     <div class="video-box" v-else-if="exercise.img">
@@ -76,49 +76,79 @@
 
     <!-- ACTIONS -->
     <div class="action-buttons">
-      <button v-if="nextExercise" class="next-btn" @click="goNext">
+      <NuxtLink v-if="nextExercise" class="next-btn" style="text-decoration: none;" :to="exercisePath(nextExercise)">
         <span class="next-label">{{ $t('exercises.detail.next') }}:</span>
         <span class="next-name">{{ t(nextExercise, 'name') }}</span>
         <span class="next-arrow">→</span>
-      </button>
+      </NuxtLink>
+      <NuxtLink v-if="exercise.category_slug" class="all-in-category" :to="musclePath(exercise.category_slug)">
+        {{ $t('seo.muscle_title', { name: categoryName }) }} →
+      </NuxtLink>
     </div>
-  </div>
-  <div v-else class="detail-wrapper">
-    <p>{{ $t('exercises.detail.not_found') }}</p>
-    <button class="next-btn" @click="goBack">{{ $t('exercises.detail.go_back') }}</button>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from "vue";
-import { useRouter, useRoute } from "vue-router";
-import { useFitness } from "~/composables/useFitness";
-import { useLocalized } from "~/composables/useLocalized";
-import { useApi } from "~/composables/useApi";
-
 const router = useRouter();
 const route = useRoute();
+const config = useRuntimeConfig();
 const fitness = useFitness();
 const { t } = useLocalized();
-const { locale } = useI18n();
+const { locale, t: translate } = useI18n();
 const { getMediaUrl, getYouTubeEmbedUrl } = useApi();
 
-const exerciseId = computed(() => route.query.id);
-const exercise = computed(() => fitness.getExerciseById(exerciseId.value));
+// the slug, or the numeric id (old links, exercises without a slug)
+const param = String(route.params.slug);
+const isThis = (ex) => ex.slug === param || String(ex.id) === param;
 
-// SEO Optimization (Dynamic)
-watch(() => exercise.value, (newEx) => {
-  if (newEx) {
-    useSeoMeta({
-      title: `${t(newEx, 'name')} - Sector-O`,
-      ogTitle: `${t(newEx, 'name')} - Sector-O`,
-      description: t(newEx, 'description') || 'Learn how to perform this exercise correctly with Sector-O.',
-      ogDescription: t(newEx, 'description') || 'Learn how to perform this exercise correctly with Sector-O.',
-    });
+const { data, error } = await useAsyncData(`exercise-${param}`, async () => {
+  const api = `${config.public.apiBase}/api/exercises/`;
+  const loaded = fitness.exercises.value;
+  let exercise = loaded.find(isThis);
+  if (!exercise) {
+    const found = /^\d+$/.test(param)
+      ? [await $fetch(`${api}${param}/`).catch(err => { if (err.statusCode === 404) return null; throw err; })]
+      : await $fetch(api, { query: { slug: param } });
+    exercise = found.filter(Boolean).find(isThis);
   }
-}, { immediate: true });
+  if (!exercise) return { exercise: null, siblings: [] };
+  const siblings = loaded.length
+    ? fitness.getExercisesByCategory(exercise.category_slug)
+    : await $fetch(api, { query: { category: exercise.category_slug } });
+  return { exercise, siblings: siblings.map(exerciseCard) };
+});
 
-const goBack = () => router.back();
+// 503, not 404, when the API is down: search engines then come back later
+if (error.value) throw createError({ statusCode: 503, fatal: true });
+if (!data.value?.exercise) throw createError({ statusCode: 404, fatal: true });
+
+const exercise = computed(() => data.value.exercise);
+
+if (exercise.value.slug && exercise.value.slug !== param) {
+  await navigateTo({ path: exercisePath(exercise.value), query: route.query }, { redirectCode: 301, replace: true });
+}
+
+const categoryName = computed(() => t(exercise.value, 'category_name'));
+
+useSeo(() => ({
+  title: `${translate('seo.exercise_title', { name: t(exercise.value, 'name') })} | Sector-O`,
+  description: snippet(t(exercise.value, 'description'))
+    || translate('seo.exercise_desc', { name: t(exercise.value, 'name') }),
+  image: exercise.value.img ? getMediaUrl(exercise.value.img) : null,
+  breadcrumbs: [
+    { name: translate('seo.exercises'), path: '/exercises-category' },
+    ...(exercise.value.category_slug
+      ? [{ name: categoryName.value, path: musclePath(exercise.value.category_slug) }]
+      : []),
+    { name: t(exercise.value, 'name'), path: exercisePath(exercise.value) },
+  ],
+}));
+
+// someone who came straight from a search result has no page to go back to
+const goBack = () => {
+  if (window.history.state?.back) router.back();
+  else router.push(exercise.value.category_slug ? musclePath(exercise.value.category_slug) : '/exercises-category');
+};
 
 // Helper to get localized list (instructions, muscles, mistakes)
 const getLocalizedList = (obj, fieldBase) => {
@@ -139,12 +169,6 @@ function getFavorites() {
   }
 }
 
-function checkFavorite() {
-  if (!exercise.value) return;
-  const favs = getFavorites();
-  isFavorite.value = favs.includes(exercise.value.id);
-}
-
 function toggleFavorite() {
   let favs = getFavorites();
   if (isFavorite.value) {
@@ -157,35 +181,27 @@ function toggleFavorite() {
 }
 
 onMounted(() => {
-  checkFavorite();
-  // Increment views
-  if (exerciseId.value) {
-    const config = useRuntimeConfig();
-    $fetch(`${config.public.apiBase}/api/exercises/${exerciseId.value}/increment_views/`, {
-      method: 'POST'
-    }).catch(err => console.error('Failed to increment views:', err));
-  }
+  isFavorite.value = getFavorites().includes(exercise.value.id);
+  $fetch(`${config.public.apiBase}/api/exercises/${exercise.value.id}/increment_views/`, {
+    method: 'POST'
+  }).catch(err => console.error('Failed to increment views:', err));
 });
 
-/* 🔥 NEXT EXERCISE LOGIC */
+/* 🔥 NEXT EXERCISE LOGIC (same category) */
 const nextExercise = computed(() => {
-  if (!exercise.value) return null;
-  const exList = fitness.exercises.value;
-  const currentIndex = exList.findIndex(ex => ex.id === exercise.value.id);
-  // Find next in SAME category
-  return exList.slice(currentIndex + 1).find(ex => ex.category_slug === exercise.value.category_slug);
+  const list = data.value.siblings;
+  return list[list.findIndex(ex => ex.id === exercise.value.id) + 1] || null;
 });
-
-const nextExerciseId = computed(() => nextExercise.value?.id || null);
-
-function goNext() {
-  if (nextExerciseId.value) {
-    router.push({ path: '/exercises-detail', query: { id: nextExerciseId.value } });
-    setTimeout(checkFavorite, 100);
-  }
-}
 </script>
 
 <style scoped>
 @import "~/assets/css/exercises-detail.css";
+
+.all-in-category {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  color: #00CFFF;
+  text-decoration: none;
+}
 </style>

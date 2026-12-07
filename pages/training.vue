@@ -309,12 +309,12 @@ async function finishSession() {
   state.value = 'completed'
   saving.value = false
 
-  // XP: har bir bajarilgan mashq = 10 XP (server kunlik limitni qo'llaydi)
+  // XP'ni server kundalikdagi yozuvga qarab o'zi hisoblaydi
   try {
     const res = await $fetch(`${config.public.apiBase}/api/auth/add-xp/`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token.value}` },
-      body: { xp: Math.min(added.length * 10, 300) },
+      body: { date: session.value.date },
     })
     earnedXP.value = res.xp_added
     if (user.value) {

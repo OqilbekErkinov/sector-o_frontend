@@ -83,13 +83,11 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 
-// SEO Optimization
-useSeoMeta({
-  title: 'Calculator - Sector-O',
-  ogTitle: 'Calculator - Sector-O',
-  description: 'Calculate your daily calories and BMI with Sector-O.',
-  ogDescription: 'Calculate your daily calories and BMI with Sector-O.',
-});
+const { t: translate } = useI18n()
+useSeo(() => ({
+  title: `${translate('seo.calculator_title')} | Sector-O`,
+  description: translate('seo.calculator_desc'),
+}))
 
 const gender = ref("male")
 const weight = ref(70)
