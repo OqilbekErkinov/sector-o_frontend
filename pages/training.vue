@@ -138,7 +138,9 @@ async function completeStep() {
                    },
                    body: { xp: earnedXP.value }
                })
-               // Local state ni yangilash
+               // Local state ni yangilash. Kunlik limit sabab server
+               // kamroq XP bergan bo'lishi mumkin — haqiqiysini ko'rsatamiz.
+               earnedXP.value = res.xp_added ?? earnedXP.value
                user.value.xp = res.xp
                user.value.level = res.level
                user.value.workouts_done = res.workouts_done
