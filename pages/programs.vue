@@ -19,6 +19,11 @@
                 <div v-else class="program-card-fallback">
                     <span>{{ (t(program, 'name') || '?').charAt(0).toUpperCase() }}</span>
                 </div>
+                <button type="button" class="program-fav" :class="{ active: isFavorite(program) }"
+                        :aria-label="$t('programs.favorite')" :aria-pressed="isFavorite(program)"
+                        @click.stop="toggleFavorite(program)">
+                    {{ isFavorite(program) ? '❤️' : '🤍' }}
+                </button>
                 <div v-if="program.isActive" class="badge active-badge">{{ $t('programs.active_badge') }}</div>
                 <div v-else-if="program.isMine" class="badge mine">{{ $t('programs.mine_badge') }}</div>
                 <div v-else-if="program.level" class="badge" :class="program.level.toLowerCase()">{{ program.level }}</div>
@@ -153,8 +158,39 @@ const myPrograms = computed(() =>
     .sort((a, b) => Number(b.isActive) - Number(a.isActive))
 )
 
-// User's own programs first, then the admin catalog.
-const allPrograms = computed(() => [...myPrograms.value, ...catalogPrograms.value])
+/* SEVIMLI DASTURLAR — mashqlardagi kabi localStorage'da saqlanadi.
+   Oxirgi tanlangani ro'yxat boshida turadi. */
+const FAVORITES_KEY = 'favorite_programs'
+const favoriteIds = ref([])
+
+function loadFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]')
+        favoriteIds.value = Array.isArray(saved) ? saved : []
+    } catch {
+        favoriteIds.value = []
+    }
+}
+
+function isFavorite(program) {
+    return favoriteIds.value.includes(program.id)
+}
+
+function toggleFavorite(program) {
+    favoriteIds.value = isFavorite(program)
+        ? favoriteIds.value.filter(id => id !== program.id)
+        : [program.id, ...favoriteIds.value]
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds.value))
+}
+
+// Favorites first, then the user's own programs, then the admin catalog.
+const allPrograms = computed(() => {
+    const programs = [...myPrograms.value, ...catalogPrograms.value]
+    const favorites = favoriteIds.value
+        .map(id => programs.find(p => p.id === id))
+        .filter(Boolean)
+    return [...favorites, ...programs.filter(p => !isFavorite(p))]
+})
 
 /* METHODS */
 function selectProgram(program) {
@@ -206,6 +242,8 @@ function triggerReveal() {
 watch(allPrograms, () => nextTick(activateReveals))
 
 onMounted(async () => {
+    loadFavorites()
+
     if (isLoggedIn.value) {
         try {
             myProgramsRaw.value = await userProgram.fetchPrograms()
@@ -250,6 +288,28 @@ onMounted(async () => {
     font-size: 72px;
     color: rgba(0, 207, 255, 0.55);
     text-shadow: 0 0 24px rgba(0, 207, 255, 0.35);
+}
+
+.program-fav {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.program-fav.active {
+    border-color: #ff4757;
 }
 
 .badge.mine {

@@ -25,10 +25,13 @@
       </div>
     </div>
 
-    <!-- VIDEO -->
+    <!-- VIDEO (video bo'lmasa — rasm) -->
     <div class="video-box" v-if="exercise.video">
       <iframe :src="getYouTubeEmbedUrl(exercise.video)" frameborder="0" allowfullscreen>
       </iframe>
+    </div>
+    <div class="video-box" v-else-if="exercise.img">
+      <NuxtImg :src="getMediaUrl(exercise.img)" :alt="t(exercise, 'name')" />
     </div>
 
     <!-- INFO -->

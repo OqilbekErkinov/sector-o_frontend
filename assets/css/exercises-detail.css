@@ -98,6 +98,12 @@
   display: block;
 }
 
+.video-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* SECTION */
 .section {
   margin-top: 24px;

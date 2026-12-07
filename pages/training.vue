@@ -43,8 +43,8 @@
 
       <!-- CONTENT -->
       <div class="training-content">
-        <div class="exercise-media">
-          <iframe 
+        <div class="exercise-media" :class="{ 'is-image': !currentEx?.video }">
+          <iframe
             v-if="currentEx?.video" 
             :src="currentEx.video.includes('youtu') ? getYouTubeEmbedUrl(currentEx.video) + '?autoplay=1&mute=1&loop=1' : getMediaUrl(currentEx.video)"
             allow="autoplay; encrypted-media" 

@@ -4,6 +4,8 @@
   min-height: 100vh;
   max-width: 450px !important;
   padding: 14px !important;
+  /* tugmalar pastki menyu ostida qolib ketmasligi uchun */
+  padding-bottom: 110px !important;
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -64,6 +66,21 @@
   width: 100%;
   height: 100%;
   border: none;
+}
+
+/* Rasm kesilmasdan, to'liq ko'rinadi: quti rasm balandligiga moslashadi */
+.exercise-media.is-image {
+  flex-shrink: 0;
+  aspect-ratio: auto;
+  max-height: none;
+}
+
+.exercise-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
 }
 
 .exercise-title {
@@ -220,7 +237,7 @@
     height: auto;
     min-height: 100vh;
     overflow-y: auto;
-    padding-bottom: 150px;
+    padding-bottom: 180px !important;
     /* Space for the global nav + controls */
   }
 
@@ -233,8 +250,12 @@
     padding-top: 10px;
   }
 
-  .exercise-media {
+  .exercise-media:not(.is-image) {
     max-height: 200px;
+    margin-bottom: 10px;
+  }
+
+  .exercise-media.is-image {
     margin-bottom: 10px;
   }
 
