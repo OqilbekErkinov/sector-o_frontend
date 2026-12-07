@@ -1,5 +1,5 @@
 export const MUSCLE_GROUPS = [
-  'chest', 'back', 'shoulders', 'biceps', 'triceps', 'legs', 'abs', 'glutes',
+  'chest', 'back', 'shoulders', 'biceps', 'triceps', 'forearms', 'legs', 'abs', 'glutes',
 ] as const
 
 export type MuscleGroup = typeof MUSCLE_GROUPS[number]

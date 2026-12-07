@@ -49,7 +49,7 @@
                     </span>
                     <span class="more-item-label">{{ $t('profile.chat') || 'Xabarlar' }}</span>
                 </NuxtLink>
-                <NuxtLink to="/profile" class="more-item" :class="{ active: ['/profile', '/premium', '/premium-done'].includes($route.path) }" @click="closeMore">
+                <NuxtLink to="/profile" class="more-item" :class="{ active: $route.path === '/profile' }" @click="closeMore">
                     <span class="more-item-icon">
                         <svg width="18" height="20" viewBox="0 0 20 22" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -117,7 +117,7 @@ const moreOpen = ref(false);
 // sub-routes like /chat/:id, which aren't a plain string match).
 const moreActive = computed(() => {
     const p = route.path;
-    return ['/profile', '/premium', '/premium-done', '/rankings', '/nutrition', '/calculator'].includes(p)
+    return ['/profile', '/rankings', '/nutrition', '/calculator'].includes(p)
         || p.startsWith('/chat');
 });
 

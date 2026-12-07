@@ -27,7 +27,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 const { locale, setLocale } = useI18n();
-const router = useRouter();
 
 const visible = ref(false);
 const locales = [
@@ -61,8 +60,7 @@ onMounted(() => {
 const selectLanguage = (code) => {
   setLocale(code);
   localStorage.setItem('lang_selected', 'true');
-  visible.value = false;
-  router.push('/login');
+  visible.value = false; // stay on the page the visitor opened
 };
 </script>
 

@@ -9,7 +9,7 @@ export const useAuth = () => {
     // through a Nitro server route. secure+sameSite are the mitigations
     // available at this layer; they still meaningfully cut CSRF/network risk.
     const token = useCookie('auth_token', {
-        maxAge: 60 * 60 * 24 * 7, // 7 days
+        maxAge: 60 * 60 * 24 * 90, // same as the token lifetime
         // Only force Secure in production — local dev usually runs on plain
         // http://localhost or http://127.0.0.1, where a Secure cookie would
         // silently fail to be sent and break login.
@@ -82,8 +82,9 @@ export const useAuth = () => {
                 }
             })
             user.value = data
-        } catch (err) {
-            logout()
+        } catch (err: any) {
+            // only a rejected token ends the session — not a dropped connection
+            if (err?.response?.status === 401) logout()
         }
     }
 

@@ -1114,11 +1114,10 @@ async function deleteHistoryWorkoutDay(log) {
 // existed) reaching the server, where muscle_group is a required field.
 const missingMuscleCount = computed(() => exercises.value.filter(ex => !isValidMuscle(ex.muscle_group)).length)
 
-// A set left at its default 0kg/0 reps is an unfilled placeholder, not a
-// real result — saving it would silently corrupt stats (1RM, volume) with
-// zeros. Blocks the save until every set has a real weight and rep count.
+// A set with no reps is an unfilled placeholder, not a real result — saving
+// it would corrupt the stats. A weight of 0 is fine: that's a bodyweight set.
 const invalidSetsCount = computed(() =>
-  exercises.value.reduce((count, ex) => count + ex.sets.filter(s => !s.weight_kg || !s.reps).length, 0)
+  exercises.value.reduce((count, ex) => count + ex.sets.filter(s => !s.reps || s.weight_kg === '' || s.weight_kg === null || s.weight_kg < 0).length, 0)
 )
 
 function setExerciseMuscle(exIdx, muscleGroup) {

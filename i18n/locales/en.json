@@ -1,23 +1,13 @@
 {
   "profile": {
     "title": "Profile",
-    "balance": "Balance",
-    "credit": "Credit",
-    "generations": "Generations",
     "settings": "Settings",
-    "avatar_selection": "Avatar selection",
-    "add_new_avatar": "Add new avatar",
-    "aspect_ratio": "Aspect ratio",
     "language": "Language",
-    "buy_photo": "Buy photo",
     "care_service": "Care service",
     "care_service_desc": "Click the button below to go to our Care Service — we are always ready to help you and answer any questions",
     "care_service_btn": "Go",
     "social_networks": "Social networks",
     "go_to": "Go",
-    "premium_subscription": "Premium subscription",
-    "choose_tariff": "Choose a suitable tariff",
-    "photo_count": "{count} photos",
     "tagline": "Discover your power",
     "full_name": "Full Name",
     "phone": "Phone Number",
@@ -26,7 +16,6 @@
     "update_success": "Profile updated successfully!",
     "logout": "Logout",
     "personal_info": "Personal Information",
-    "credit_info": "Credit is your remaining number of photos for generation.",
     "edit_full_name": "Full Name",
     "edit_phone": "Phone Number",
     "edit_email": "Email Address",
@@ -50,9 +39,6 @@
     "search_by_email": "Search by email...",
     "no_messages": "You have no conversations yet. Enter a user's email to start.",
     "type_message": "Type a message..."
-  },
-  "payment": {
-    "title": "Choose payment method"
   },
   "login": {
     "title": "Welcome Back",
@@ -110,14 +96,11 @@
     "endurance": "Stay Fit",
     "popular_exercises": "Popular Exercises",
     "start_program": "Start Program",
-    "beginner_program": "7-Day Beginner Program",
-    "beginner_desc": "A complete weekly plan to kickstart your fitness journey.",
     "daily_motivation": "Daily Motivation",
     "daily_quote": "Success starts with self-discipline.",
     "see_all": "See All",
-    "daily_activity": "Daily Activity",
-    "water": "Water",
-    "workout": "Workout"
+    "guest_title": "Keep your progress",
+    "guest_desc": "Browse the exercises freely. Sign up to log your weights and reps."
   },
   "calculator": {
     "title": "Calculator"
@@ -184,9 +167,6 @@
       "name": "Multivitamins",
       "benefits": "General health and immune support."
     },
-    "personal_plan": "Get Personal Diet Plan",
-    "custom_meal_plans": "Custom meal plans based on your body & goal.",
-    "unlock_premium": "Unlock Premium",
     "calories_result": "Your daily calories: {calories} kcal",
     "bmi_result": "BMI: {bmi} — {status}",
     "bmi_status": {
@@ -229,7 +209,12 @@
     "xp_earned": "Great job! Your experience increased.",
     "mine_badge": "Mine",
     "favorite": "Favorite",
-    "active_badge": "Active"
+    "active_badge": "Active",
+    "saved_to_diary": "{sets} sets saved to your diary.",
+    "open_diary": "Open diary",
+    "last_time": "Last time",
+    "undo_set": "Remove last",
+    "save_failed": "Could not save. Check your connection and tap again — nothing is lost."
   },
   "exercises": {
     "choose_section_highlight": "CHOOSE SECTION",
@@ -338,7 +323,8 @@
       "triceps": "Triceps",
       "legs": "Legs",
       "abs": "Abs",
-      "glutes": "Glutes"
+      "glutes": "Glutes",
+      "forearms": "Forearms"
     },
     "workout_missing_muscle": "{count} exercise(s) are missing a muscle group. Select one to continue.",
     "editing_tag": "Editing",
@@ -370,7 +356,7 @@
     "program_add_image": "Add photo",
     "program_which_day_today": "Which day is today?",
     "program_pick_manually": "No, I'll pick manually",
-    "workout_invalid_sets": "{count} set(s) have weight or reps left at 0. Enter real values.",
+    "workout_invalid_sets": "{count} sets have no rep count.",
     "program_day_done_hint": "Days marked ✓ are already done this week — they reopen next week.",
     "workout_draft_restored": "Unsaved draft restored"
   }

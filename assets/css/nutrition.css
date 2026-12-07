@@ -266,30 +266,6 @@ select:focus {
   border-color: #00CFFF;
 }
 
-/* PREMIUM PROMO */
-.premium-promo {
-  background: linear-gradient(135deg, #00CFFF 0%, #002b36 100%);
-  border-radius: 30px;
-  padding: 30px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  margin-top: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.premium-promo h3 {
-  font-family: 'Gropled', sans-serif;
-  font-size: 24px;
-  margin-bottom: 12px;
-}
-
-.premium-promo p {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 24px;
-}
-
 /* ANIMATIONS */
 .reveal {
   opacity: 0;

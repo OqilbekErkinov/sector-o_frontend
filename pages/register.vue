@@ -72,7 +72,7 @@
           >{{ l.label }}</button>
         </div>
         <p class="auth-footer-text">
-          {{ $t('register.have_account') }} <NuxtLink to="/login">{{ $t('register.login_link') }}</NuxtLink>
+          {{ $t('register.have_account') }} <NuxtLink :to="{ path: '/login', query: route.query }">{{ $t('register.login_link') }}</NuxtLink>
         </p>
       </div>
     </div>
@@ -87,6 +87,7 @@ definePageMeta({
 const { locale, setLocale } = useI18n()
 const { register, verifyEmail } = useAuth()
 const router = useRouter()
+const route = useRoute()
 
 useHead({
   bodyAttrs: {
@@ -131,7 +132,7 @@ async function handleVerify() {
   loading.value = false
   
   if (res.success) {
-    router.push('/')
+    router.push(safeRedirect(route.query.redirect))
   } else {
     error.value = res.error
   }

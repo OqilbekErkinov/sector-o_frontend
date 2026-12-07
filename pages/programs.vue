@@ -126,11 +126,11 @@ const selectedDay = ref(null)
    freeform entries fall back to a name-only stub the player tolerates. */
 function resolveUserExercise(ue) {
   const full = ue.exercise ? fitness.exercises.value.find(e => e.id === ue.exercise) : null
-  if (full) return full
+  if (full) return { ...full, muscle_group: ue.muscle_group }
   return {
     id: `up-ex-${ue.id}`,
     name: ue.name, name_uz: ue.name, name_ru: ue.name, name_en: ue.name,
-    img: null, video: null, duration: '', difficulty: '',
+    img: null, video: null, duration: '', difficulty: '', muscle_group: ue.muscle_group,
     description_uz: '', description_ru: '', description_en: '',
   }
 }
@@ -218,6 +218,8 @@ function startTraining() {
         programId: selectedProgram.value.id,
         programName: t(selectedProgram.value, 'name'),
         dayId: selectedDay.value.id,
+        // only a day of the user's own program can be linked to a diary entry
+        programDayId: selectedProgram.value.isMine ? selectedDay.value.id : null,
         dayName: t(selectedDay.value, 'name'),
         exercises: selectedDay.value.exercises
     }

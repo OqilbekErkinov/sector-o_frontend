@@ -1,23 +1,13 @@
 {
   "profile": {
     "title": "Profil",
-    "balance": "Balans",
-    "credit": "Kredit",
-    "generations": "Generatsiyalar",
     "settings": "Sozlamalar",
-    "avatar_selection": "Avatar tanlash",
-    "add_new_avatar": "Yangi avatar qo'shish",
-    "aspect_ratio": "Tomonlar nisbati",
     "language": "Til",
-    "buy_photo": "Foto sotib olish",
     "care_service": "Qo'llab-quvvatlash xizmati",
     "care_service_desc": "Qo'llab-quvvatlash xizmatiga o'tish uchun quyidagi tugmani bosing — biz sizga yordam berishga va har qanday savolingizga javob berishga doim tayyormiz",
     "care_service_btn": "O'tish",
     "social_networks": "Ijtimoiy tarmoqlar",
     "go_to": "O'tish",
-    "premium_subscription": "Premium obuna",
-    "choose_tariff": "Mos tarifni tanlang",
-    "photo_count": "{count} foto",
     "tagline": "Kuchingizni kashf eting",
     "full_name": "F.I.O",
     "phone": "Telefon raqami",
@@ -26,7 +16,6 @@
     "update_success": "Ma'lumotlar yangilandi!",
     "logout": "Chiqish",
     "personal_info": "Shaxsiy ma'lumotlar",
-    "credit_info": "Kredit — bu sizning rasm yaratish uchun qolgan imkoniyatlaringiz.",
     "edit_full_name": "Ism familiya",
     "edit_phone": "Telefon raqami",
     "edit_email": "Elektron pochta",
@@ -50,9 +39,6 @@
     "search_by_email": "Email orqali izlash...",
     "no_messages": "Sizda hozircha suhbatlar yo'q. Boshlash uchun email kiriting.",
     "type_message": "Xabar yozing..."
-  },
-  "payment": {
-    "title": "To'lov turini tanlang"
   },
   "login": {
     "title": "Xush kelibsiz",
@@ -110,14 +96,11 @@
     "endurance": "Formada qolish",
     "popular_exercises": "Mashhur mashqlar",
     "start_program": "Dasturni boshlash",
-    "beginner_program": "7 kunlik yangi boshlovchilar uchun dastur",
-    "beginner_desc": "Sizning fitnes sayohatingizni boshlash uchun to'liq haftalik reja.",
     "daily_motivation": "Kunlik motivatsiya",
     "daily_quote": "Muvaffaqiyat o'z-o'zini tarbiyalashdan boshlanadi.",
     "see_all": "Hammasini ko'rish",
-    "daily_activity": "Kunlik faollik",
-    "water": "Suv",
-    "workout": "Mashg'ulot"
+    "guest_title": "Natijangizni saqlab boring",
+    "guest_desc": "Mashqlarni bemalol ko'ring. Og'irlik va takrorlarni yozib borish uchun ro'yxatdan o'ting."
   },
   "calculator": {
     "title": "Kalkulyator"
@@ -184,9 +167,6 @@
       "name": "Multivitaminlar",
       "benefits": "Umumiy salomatlik va immunitetni qo'llab-quvvatlash."
     },
-    "personal_plan": "Shaxsiy parhez rejasini oling",
-    "custom_meal_plans": "Sizning tanangiz va maqsadingizga asoslangan maxsus ovqatlanish rejalari.",
-    "unlock_premium": "Premiumga o'ting",
     "calories_result": "Sizning kunlik kaloriyangiz: {calories} kkal",
     "bmi_result": "BMI: {bmi} — {status}",
     "bmi_status": {
@@ -229,7 +209,12 @@
     "xp_earned": "Ajoyib natija! Tajribangiz oshdi.",
     "mine_badge": "Mening",
     "favorite": "Sevimli",
-    "active_badge": "Faol"
+    "active_badge": "Faol",
+    "saved_to_diary": "{sets} ta set kundalikka saqlandi.",
+    "open_diary": "Kundalikni ochish",
+    "last_time": "O'tgan safar",
+    "undo_set": "Oxirgisini o'chirish",
+    "save_failed": "Saqlab bo'lmadi. Internetni tekshirib, qayta bosing — yozganlaringiz yo'qolmaydi."
   },
   "exercises": {
     "choose_section_highlight": "BO'LIMNI TANLANG",
@@ -338,7 +323,8 @@
       "triceps": "Triceps",
       "legs": "Oyoqlar",
       "abs": "Press",
-      "glutes": "Dumba"
+      "glutes": "Dumba",
+      "forearms": "Bilak"
     },
     "workout_missing_muscle": "{count} ta mashqda muskul guruhi tanlanmagan. Davom etish uchun tanlang.",
     "editing_tag": "Tahrirlanmoqda",
@@ -370,7 +356,7 @@
     "program_add_image": "Rasm qo'shish",
     "program_which_day_today": "Bugun qaysi kun?",
     "program_pick_manually": "Yo'q, o'zim tanlayman",
-    "workout_invalid_sets": "{count} ta padxodda og'irlik yoki qaytaruv 0 turibdi. Aniq son kiriting.",
+    "workout_invalid_sets": "{count} ta padxodda takrorlar soni kiritilmagan.",
     "program_day_done_hint": "✓ belgili kunlar shu hafta allaqachon bajarilgan — keyingi hafta yana ochiladi.",
     "workout_draft_restored": "Saqlanmagan qoralama tiklandi"
   }

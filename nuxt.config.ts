@@ -3,14 +3,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: [
     "~/assets/css/index.css",
-    "~/assets/css/PaymentModal.css",
     "~/assets/css/nutrition.css",
-    "~/assets/css/premium-done.css",
     "~/assets/css/profile.css",
     "~/assets/css/exercises-category.css",
     "~/assets/css/exercises-detail.css",
     "~/assets/css/exercises-type.css",
-    "~/assets/css/premium.css",
     "~/assets/css/programs.css",
   ],
   app: {

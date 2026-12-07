@@ -66,7 +66,7 @@
           >{{ l.label }}</button>
         </div>
         <p class="auth-footer-text">
-          {{ $t('login.no_account') }} <NuxtLink to="/register">{{ $t('login.register_link') }}</NuxtLink>
+          {{ $t('login.no_account') }} <NuxtLink :to="{ path: '/register', query: route.query }">{{ $t('login.register_link') }}</NuxtLink>
         </p>
       </div>
     </div>
@@ -82,6 +82,7 @@ definePageMeta({
 const { locale, setLocale } = useI18n()
 const { login, verifyEmail } = useAuth()
 const router = useRouter()
+const route = useRoute()
 import { useHaptic } from '~/composables/useHaptic'
 const { hapticLight, hapticSuccess, hapticError } = useHaptic()
 
@@ -108,7 +109,7 @@ async function handleLogin() {
   
   if (res.success) {
     hapticSuccess()
-    router.push('/')
+    router.push(safeRedirect(route.query.redirect))
   } else if (res.needs_verification) {
     isVerifyStep.value = true
     error.value = res.error
@@ -126,7 +127,7 @@ async function handleVerify() {
   loading.value = false
   
   if (res.success) {
-    router.push('/')
+    router.push(safeRedirect(route.query.redirect))
   } else {
     error.value = res.error
   }

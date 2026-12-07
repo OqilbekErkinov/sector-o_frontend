@@ -71,16 +71,28 @@
       </div>
     </section>
 
+    <!-- GUEST INVITE -->
+    <section v-if="!isLoggedIn" class="dashboard-section mb-4">
+      <div class="dashboard-card">
+        <div class="dash-header">
+          <h3>{{ $t('home.guest_title') }}</h3>
+        </div>
+        <p style="color: #aaa; font-size: 14px;">{{ $t('home.guest_desc') }}</p>
+        <button class="btn-primary w-100" @click="navigateTo('/register')">{{ $t('register.btn') }}</button>
+        <button class="btn btn-link w-100 mt-1" style="color: #00CFFF;" @click="navigateTo('/login')">{{ $t('login.btn') }}</button>
+      </div>
+    </section>
+
     <!-- FEATURED PROGRAM -->
-    <section class="featured-section reveal">
+    <section v-show="featuredProgram" class="featured-section reveal">
       <div class="section-title">
         <h3>{{ $t('home.featured_program') }}</h3>
       </div>
-      <div class="featured-program-card">
-        <span class="program-tag">NEW</span>
+      <div v-if="featuredProgram" class="featured-program-card">
+        <span class="program-tag">{{ featuredProgram.level }}</span>
         <div class="program-info">
-          <h4>{{ $t('home.beginner_program') }}</h4>
-          <p>{{ $t('home.beginner_desc') }}</p>
+          <h4>{{ t(featuredProgram, 'name') }}</h4>
+          <p>{{ t(featuredProgram, 'description') || $t('programs.days', { count: featuredProgram.days.length }) }}</p>
           <button class="btn-primary w-100" @click="navigateTo('/programs')">
             {{ $t('home.start_program') }}
           </button>
@@ -94,46 +106,20 @@
         <h3>{{ $t('home.fitness_goals') }}</h3>
       </div>
       <div class="goals-grid">
-        <div class="goal-card" @click="navigateTo('/exercises-category')">
+        <div class="goal-card" @click="navigateTo('/calculator?goal=lose')">
           <span class="goal-icon">🔥</span>
           <span class="goal-text">{{ $t('home.weight_loss') }}</span>
         </div>
-        <div class="goal-card" @click="navigateTo('/exercises-category')">
+        <div class="goal-card" @click="navigateTo('/calculator?goal=gain')">
           <span class="goal-icon">💪</span>
           <span class="goal-text">{{ $t('home.muscle_gain') }}</span>
         </div>
-        <div class="goal-card" @click="navigateTo('/exercises-category')">
+        <div class="goal-card" @click="navigateTo('/calculator?goal=maintain')">
           <span class="goal-icon">⚡</span>
           <span class="goal-text">{{ $t('home.endurance') }}</span>
         </div>
       </div>
     </section>
-
-
-    <!-- DAILY ACTIVITY -->
-    <section class="reveal mt-4">
-      <div class="section-title">
-        <h3>{{ $t('home.daily_activity') || 'Daily Activity' }}</h3>
-      </div>
-      <div class="activity-cards">
-        <div class="activity-card water">
-          <div class="activity-icon">💧</div>
-          <div class="activity-info">
-            <span class="activity-label">{{ $t('home.water') || 'Water' }}</span>
-            <span class="activity-value">1.2 / 2.5 L</span>
-          </div>
-          <div class="activity-add">+</div>
-        </div>
-        <div class="activity-card workout">
-          <div class="activity-icon">🏁</div>
-          <div class="activity-info">
-            <span class="activity-label">{{ $t('home.workout') || 'Workout' }}</span>
-            <span class="activity-value">45 min</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- POPULAR EXERCISES (REAL DATA) -->
     <section class="exercises-section reveal">
@@ -155,10 +141,10 @@
     </section>
 
     <!-- DAILY MOTIVATION -->
-    <section class="motivation-section reveal" v-if="latestMotivation">
+    <section class="motivation-section reveal" v-show="latestMotivation">
       <div class="quote-icon">❝</div>
       <h3 style="margin-bottom: 15px;">{{ $t('home.daily_motivation') }}</h3>
-      <p class="quote-text">"{{ t(latestMotivation, 'quote') }}"</p>
+      <p v-if="latestMotivation" class="quote-text">"{{ t(latestMotivation, 'quote') }}"</p>
       <!-- <p class="text-center" style="font-size: 14px; opacity: 0.7;" v-if="latestMotivation.author">- {{ latestMotivation.author }}</p> -->
     </section>
 
@@ -199,6 +185,7 @@ useSeoMeta({
 // Dynamic Data from Composable
 const popularExercises = computed(() => fitness.popularExercises());
 const latestMotivation = computed(() => fitness.latestMotivation());
+const featuredProgram = computed(() => fitness.programs.value[0] || null);
 
 const navigateTo = (path) => {
   hapticLight();
